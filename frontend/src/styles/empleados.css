@@ -1,0 +1,187 @@
+/* Estilos para Gestión de Empleados */
+.empleados-page {
+    min-height: 100vh;
+    background: #f4f7f9;
+    padding: 30px;
+}
+
+.empleados-page .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.empleados-page h1 {
+    color: #1a237e;
+    margin: 0;
+    font-size: 1.8rem;
+}
+
+/* Botones de Cabecera */
+.btn-group { display: flex; gap: 12px; }
+
+.btn-volver, .btn-agregar {
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-volver { background: #eceff1; color: #455a64; }
+.btn-volver:hover { background: #cfd8dc; }
+
+.btn-agregar { background: #1a237e; color: white; }
+.btn-agregar:hover { background: #283593; transform: translateY(-2px); }
+
+/* Tabla */
+.tabla-empleados {
+    width: 100%;
+    background: white;
+    border-collapse: collapse;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.tabla-empleados th {
+    background: #1a237e;
+    color: white;
+    padding: 15px;
+    text-align: left;
+}
+
+.tabla-empleados td {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    color: #333;
+    vertical-align: middle;
+}
+
+/* Filas inactivas */
+.fila-inactiva {
+    background-color: #f9f9f9;
+    opacity: 0.7;
+}
+
+/* Ajuste para la columna de contacto */
+.tabla-empleados td small {
+    color: #666;
+    display: block;
+    line-height: 1.2;
+}
+
+/* Badges y Estados */
+.estado-activo { color: #2e7d32; font-weight: bold; font-size: 0.9rem; }
+.estado-inactivo { color: #c62828; font-weight: bold; font-size: 0.9rem; }
+
+/* Botones de Acción */
+.acciones-celda {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-activar, .btn-desactivar, .btn-editar {
+    border: none;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s;
+}
+
+.btn-editar { background: #e3f2fd; color: #1565c0; }
+.btn-editar:hover { background: #1565c0; color: white; }
+
+.btn-desactivar { background: #ffebee; color: #c62828; }
+.btn-desactivar:hover { background: #c62828; color: white; }
+
+.btn-activar { background: #e8f5e9; color: #2e7d32; }
+.btn-activar:hover { background: #2e7d32; color: white; }
+
+/* MODAL */
+.modal {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: flex; justify-content: center; align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    width: 420px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.modal-content h2 { color: #1a237e; margin: 0 0 20px 0; font-size: 1.5rem; }
+.modal-content form { display: flex; flex-direction: column; gap: 15px; }
+
+.modal-content input {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+    transition: border 0.3s;
+}
+
+.modal-content input:focus { border-color: #1a237e; }
+
+/* --- GRUPO DE CONTRASEÑA (Lo nuevo) --- */
+.password-edit-group {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.password-edit-group input {
+    flex: 1;
+}
+
+.btn-toggle-pass {
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+}
+
+.btn-toggle-pass:hover { background: #eeeeee; }
+
+.modal-content input:disabled {
+    background: #f9f9f9;
+    color: #999;
+    cursor: not-allowed;
+}
+
+/* Botones de Guardar/Cancelar */
+.modal-btns { display: flex; gap: 10px; margin-top: 10px; }
+
+.btn-guardar {
+    flex: 1.5; background: #1a237e; color: white;
+    border: none; padding: 12px; border-radius: 8px; cursor: pointer; font-weight: bold;
+}
+
+.btn-cancelar {
+    flex: 1; background: #eee; color: #666;
+    border: none; padding: 12px; border-radius: 8px; cursor: pointer;
+}

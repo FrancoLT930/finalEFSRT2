@@ -1,0 +1,123 @@
+/* RESET GENERAL */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* El body solo lleva el fondo y la fuente */
+body {
+  font-family: 'funnel sans', sans-serif;
+  background: #BBDEFB;
+  overflow: hidden; /* Evita scrolls innecesarios */
+}
+
+/* Esta clase es la que ahora controla el centrado en React */
+.login-container {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.login-card {
+  background: white;
+  border-radius: 20px;
+  padding: 50px 40px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.18);
+  text-align: center;
+  width: 100%;
+  max-width: 420px; /* Un poco más estilizado */
+}
+
+/* LOGO - Configurado para cuando lo desmentes */
+.login-card img {
+  height: 150px;
+  width: auto;
+  margin-bottom: 15px;
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,0.12));
+  transition: transform 0.4s ease;
+}
+
+.login-card img:hover {
+  transform: scale(1.06);
+}
+
+h2 {
+  color: #1565C0;
+  margin: 10px 0 30px;
+  font-weight: 500;
+  font-size: 22px;
+}
+
+.input-group {
+  margin-bottom: 22px;
+  text-align: left;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  color: #333;
+  font-weight: 500;
+}
+
+input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  font-size: 16px;
+  transition: all 0.3s;
+}
+
+input:focus {
+  outline: none;
+  border-color: #1E88E5;
+  box-shadow: 0 0 0 4px rgba(30, 136, 229, 0.15);
+}
+
+/* Estilo para el mensaje de error que añadimos en el JSX */
+.error-message {
+  background: #FFEBEE;
+  color: #C62828;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  font-size: 14px;
+  border: 1px solid #FFCDD2;
+  text-align: center;
+}
+
+.btn-login {
+  width: 100%;
+  background: #43A047;
+  color: white;
+  border: none;
+  padding: 16px;
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: all 0.3s;
+}
+
+.btn-login:hover {
+  background: #388E3C;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(67, 160, 71, 0.3);
+}
+
+.btn-login:active {
+  transform: translateY(0);
+}
+
+.footer-text {
+  margin-top: 30px;
+  font-size: 13px;
+  color: #777;
+  line-height: 1.5;
+}

@@ -1,0 +1,180 @@
+/* ==========================================================
+   ESTRUCTURA GENERAL Y CARDS
+   ========================================================== */
+.reportes-page { min-height: 100vh; background: #E3F2FD; padding-bottom: 40px; }
+
+.resumen-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.resumen-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+}
+
+.resumen-card:hover { transform: translateY(-5px); }
+
+.card-icon { font-size: 2.5rem; color: #43A047; margin-bottom: 10px; }
+.card-icon.rojo { color: #E53935; }
+.card-icon.azul { color: #1E88E5; }
+
+.numero { font-size: 2rem; font-weight: 700; color: #333; margin-top: 10px; }
+.numero.rojo { color: #E53935; }
+
+/* ==========================================================
+   NUEVA SECCIÓN: CIERRE DE CAJA (HOY)
+   ========================================================== */
+.cierre-caja-section {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    border-left: 5px solid #1565C0;
+}
+
+.cierre-caja-section h3 {
+    margin-bottom: 15px;
+    color: #1565C0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.2rem;
+}
+
+.cierre-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+}
+
+.cierre-item {
+    padding: 15px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #eee;
+    background: #fafafa;
+}
+
+.cierre-item span { font-size: 0.9rem; color: #666; margin-bottom: 5px; }
+.cierre-item strong { font-size: 1.2rem; }
+
+/* Colores específicos para el cierre */
+.cierre-item.efectivo { border-bottom: 4px solid #43A047; }
+.cierre-item.yape { border-bottom: 4px solid #742284; }
+.cierre-item.plin { border-bottom: 4px solid #00B4D8; }
+.cierre-item.tarjeta { border-bottom: 4px solid #1565C0; }
+
+/* ==========================================================
+   TABLAS Y GRID DE REPORTES
+   ========================================================== */
+.reportes-grid {
+    display: grid;
+    grid-template-columns: 1.8fr 1fr;
+    gap: 30px;
+}
+
+.reporte-section {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.reporte-section h2 { 
+    margin-bottom: 20px; 
+    color: #1565C0; 
+    font-size: 1.4rem;
+    border-bottom: 2px solid #f0f7ff;
+    padding-bottom: 10px;
+}
+
+.table-wrapper { overflow-x: auto; }
+
+table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+th { text-align: left; padding: 12px; border-bottom: 2px solid #eee; color: #1565C0; }
+td { padding: 12px; border-bottom: 1px solid #eee; font-size: 0.95rem; }
+
+/* ==========================================================
+   BADGES (ENTREGA Y PAGO)
+   ========================================================== */
+.badge-entrega {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+.badge-entrega.Retiro { background: #E8F5E9; color: #2E7D32; }
+.badge-entrega.Delivery { background: #FFF3E0; color: #E65100; }
+
+.badge-pago {
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: white; /* Letras blancas para mejor contraste */
+    display: inline-block;
+    min-width: 70px;
+    text-align: center;
+}
+
+.badge-pago.pago-Efectivo { background-color: #43A047; }
+.badge-pago.pago-Tarjeta { background-color: #1565C0; }
+.badge-pago.pago-Yape { background-color: #742284; }
+.badge-pago.pago-Plin { background-color: #00B4D8; }
+
+/* ==========================================================
+   ACCIONES Y FILTROS
+   ========================================================== */
+.section-header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.filtros-container { display: flex; gap: 10px; align-items: center; }
+.filtros-container input { padding: 8px; border: 1px solid #ddd; border-radius: 5px; }
+
+.btn-lupa {
+    background: #f0f7ff;
+    border: none;
+    color: #1E88E5;
+    padding: 8px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.btn-lupa:hover { background: #1E88E5; color: white; }
+
+.btn-excel { background-color: #1d6f42; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+.btn-excel:hover { background-color: #145a32; }
+
+.btn-limpiarxl { background: #fdf2f2; border: 1px solid #ffcccc; color: #cc0000; padding: 8px; cursor: pointer; border-radius: 5px; }
+.btn-limpiarxl:hover { background: #cc0000; color: white; }
+
+/* ==========================================================
+    MODAL
+   ========================================================== */
+.modal-total { font-size: 1.4rem; font-weight: 700; text-align: right; margin-top: 20px; color: #1565C0; }
+.btn-cerrar { width: 100%; padding: 12px; background: #666; color: white; border: none; border-radius: 8px; margin-top: 20px; cursor: pointer; }
+
+@media (max-width: 1100px) { .reportes-grid { grid-template-columns: 1fr; } }

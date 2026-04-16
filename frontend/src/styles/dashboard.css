@@ -1,0 +1,201 @@
+/* --- RESET Y COMPATIBILIDAD CON REACT --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+#root {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'funnel sans', sans-serif;
+  background: #E3F2FD;
+  min-height: 100vh;
+  width: 100%;
+
+}
+
+/* --- HEADER --- */
+.header {
+  background: #3815c0;
+  color: white;
+  padding: 15px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  width: 100%;
+}
+
+.logo-header { 
+  height: 54px; 
+  width: auto;
+  object-fit: contain;
+}
+
+.header h1 { 
+  font-size: 26px; 
+  font-weight: 500; 
+}
+
+.user-info { 
+  display: flex; 
+  align-items: center; 
+  gap: 15px; 
+}
+
+/* Icono de usuario pro */
+.user-icon {
+  font-size: 1.8rem;
+  color: #FFB300;
+}
+
+.btn-logout {
+  background: #E53935;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-logout:hover { 
+  background: #c62828; 
+  transform: scale(1.05);
+}
+
+/* --- CONTENEDOR PRINCIPAL --- */
+.container {
+  padding: 60px 20px;
+  max-width: 1300px;
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.dashboard-title {
+  color: #1565C0;
+  margin-bottom: 60px;
+  font-size: 32px;
+  font-weight: 500;
+}
+
+/* --- TARJETAS (CARDS) --- */
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: white;
+  width: 320px;
+  height: 360px; 
+  padding: 40px 25px;
+  border-radius: 24px;
+  box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+  text-decoration: none; 
+  color: #333;
+  transition: all 0.4s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+
+}
+
+/* Barra de color superior animada */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 8px;
+  transform: scaleX(0);
+  transition: transform 0.5s;
+}
+
+.card.venta::before     { background: #43A047; }
+.card.inventario::before { background: #1E88E5; }
+.card.reporte::before    { background: #FB8C00; }
+
+.card:hover::before { transform: scaleX(1); }
+
+.card:hover {
+  transform: translateY(-15px);
+  box-shadow: 0 25px 50px rgba(0,0,0,0.18);
+}
+
+/* --- ICONOS PRO (React Icons) --- */
+.icono-pro {
+  font-size: 80px; 
+  margin-bottom: 25px;
+  transition: all 0.5s ease;
+}
+
+/* Colores específicos según la tarjeta */
+.card.venta .icono-pro      { color: #43A047; }
+.card.inventario .icono-pro { color: #1E88E5; }
+.card.reporte .icono-pro    { color: #FB8C00; }
+
+/* Animación del icono al hacer hover */
+.card:hover .icono-pro {
+  transform: scale(1.15) rotate(8deg);
+}
+
+.card h3 {
+  font-size: 24px;
+  margin: 10px 0;
+  color: #1565C0;
+  font-weight: 600;
+}
+
+.card p {
+  font-size: 15px;
+  color: #666;
+  line-height: 1.5;
+  max-width: 240px;
+}
+
+.card.empleados {
+    border-top: 5px solid #1a237e; /* Un azul más oscuro */
+    position: relative;
+}
+
+.admin-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #ffc107;
+    color: #000;
+    font-size: 0.65rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.admin-icon {
+    background: #e8eaf6 !important;
+    color: #1a237e !important;
+}
+
+/* Responsive para pantallas pequeñas */
+@media (max-width: 768px) {
+  .header { justify-content: center; gap: 15px; text-align: center; }
+  .cards { gap: 20px; }
+  .card { width: 100%; max-width: 340px; }
+}

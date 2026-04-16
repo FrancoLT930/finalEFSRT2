@@ -1,0 +1,303 @@
+/* --- RESET Y COMPATIBILIDAD --- */
+* { 
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box; 
+}
+
+#root {
+  width: 100%;
+}
+
+body {
+  font-family: 'funnel sans', sans-serif;
+  background: #E3F2FD;
+  min-height: 100vh;
+  width: 100%;
+  overflow-y: auto; 
+  display: block;
+  position: relative;
+}
+
+/* --- HEADER --- */
+.header {
+  background: #3815c0;
+  color: white;
+  padding: 15px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  width: 100%;
+}
+
+.logo-header { height: 50px; width: auto; }
+.header h1 { font-size: 26px; font-weight: 500; }
+.user-info { display: flex; gap: 15px; align-items: center; }
+
+.btn-volver, .btn-logout {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: transform 0.2s;
+}
+
+.btn-volver { background: #FFB300; color: black; }
+.btn-logout { background: #E53935; color: white; }
+.btn-volver:hover, .btn-logout:hover { transform: scale(1.05); }
+
+/* --- CONTENEDOR PRINCIPAL --- */
+.container {
+  max-width: 1400px;
+  margin: 40px auto;
+  padding: 0 20px;
+  width: 100%;
+}
+
+.btn-nuevo {
+  background: #43A047;
+  color: white;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-bottom: 20px;
+  transition: background 0.3s;
+}
+.btn-nuevo:hover { background: #388E3C; }
+
+/* --- SECCIÓN DE FILTROS (ESTILO CARD) --- */
+.filtros-container {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  border: 1px solid #d1e3f8;
+}
+
+.filtros-container h3 {
+  color: #000000;
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+}
+
+.filtros-grid {
+  display: flex;
+  gap: 20px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.filtro-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.filtro-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #555;
+}
+
+.filtro-group select, 
+.filtro-group input {
+  padding: 10px 15px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  min-width: 200px;
+  font-family: inherit;
+  transition: border-color 0.3s;
+}
+
+.filtro-group input:focus, 
+.filtro-group select:focus {
+  border-color: #3815c0;
+  outline: none;
+}
+
+.btn-limpiar {
+  background: #E53935;
+  color: white;
+  padding: 11px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+.btn-limpiar:hover { background: #c62828; transform: translateY(-2px); }
+
+/* --- TABLA --- */
+table {
+  width: 100%;
+  background: white;
+  border-collapse: collapse;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  margin-bottom: 50px;
+}
+
+th {
+  background: #88ffd6;
+  color: white;
+  padding: 15px;
+  text-align: left;
+}
+
+td {
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+  vertical-align: middle;
+}
+
+tr:hover { background: #f8fdff; }
+
+.stock-bajo {
+  background: #FFEBEE !important;
+  color: #C62828;
+  font-weight: bold;
+}
+
+.prod-img-table {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  display: block;
+}
+
+.btn-editar {
+  background: #1E88E5;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-right: 5px;
+}
+
+.btn-eliminar {
+  background: #E53935;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* --- MODAL CORREGIDO --- */
+.modal {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 20px;
+}
+
+.modal-content {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh; /* No permite que el modal se salga de la pantalla */
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* Evita que el formulario completo se desborde */
+}
+
+/* Esta es la clave: el cuerpo del formulario hace scroll, los botones no */
+.form-body {
+  overflow-y: auto;
+  padding-right: 10px;
+  margin-bottom: 10px;
+  flex-grow: 1;
+}
+
+/* Personalización del scroll para que se vea moderno */
+.form-body::-webkit-scrollbar {
+  width: 6px;
+}
+.form-body::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 10px;
+}
+
+.modal-content h2 {
+  margin-bottom: 15px;
+  color: #3815c0;
+  text-align: center;
+}
+
+.modal-content label {
+  display: block;
+  margin: 12px 0 5px;
+  font-weight: 600;
+  color: #444;
+  font-size: 0.9rem;
+}
+
+.modal-content input,
+.modal-content select {
+  width: 100%;
+  padding: 10px;
+  border: 2px solid #eee;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.preview-img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin: 15px auto;
+  border: 3px solid #f0f0f0;
+  display: block;
+}
+
+.botones {
+  padding-top: 15px;
+  border-top: 2px solid #f9f9f9;
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  background: white;
+}
+
+.btn-guardar {
+  background: #43A047;
+  color: white;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  flex: 1;
+}
+
+.btn-cancelar {
+  background: #999;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  flex: 1;
+}

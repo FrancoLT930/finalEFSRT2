@@ -1,0 +1,502 @@
+/* ==========================================================
+   1. RESET Y ESTRUCTURA BASE
+   ========================================================== */
+.pos-wrapper {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'funnel sans', sans-serif;
+    background: #E3F2FD;
+    min-height: 100vh;
+    color: #333;
+}
+
+/* ==========================================================
+   2. HEADER
+   ========================================================== */
+.pos-wrapper .header {
+    background: #2998c4;
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    width: 100%;
+}
+
+.pos-wrapper .logo-header { height: 50px; }
+.pos-wrapper .header h1 { font-size: 26px; font-family: 'Roboto', sans-serif; font-weight: 500; }
+
+.pos-wrapper .user-info { display: flex; gap: 15px; align-items: center; }
+
+.pos-wrapper .btn-volver, 
+.pos-wrapper .btn-logout {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pos-wrapper .btn-volver { background: #FFB300; color: #000; }
+.pos-wrapper .btn-logout { background: #E53935; color: white; }
+
+/* ==========================================================
+   3. LAYOUT PRINCIPAL
+   ========================================================== */
+.pos-wrapper .container {
+    max-width: 1350px;
+    margin: 20px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+@media (max-width: 900px) {
+    .pos-wrapper .container { grid-template-columns: 1fr; }
+}
+
+/* ==========================================================
+   4. SLIDER DE PRODUCTOS
+   ========================================================== */
+.pos-wrapper .slider-container {
+    grid-column: 1 / -1;
+    margin-bottom: 20px;
+}
+
+.pos-wrapper .slider-title {
+    font-size: 19px;
+    font-weight: 600;
+    color: #1565C0;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.pos-wrapper .slider {
+    overflow: hidden;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+    padding: 18px 0;
+}
+
+.pos-wrapper .slider-track {
+    display: flex;
+    gap: 25px;
+    animation: scroll 100s linear infinite;
+    padding-left: 25px;
+    width: max-content;
+}
+
+.pos-wrapper .slider-track:hover {
+    animation-play-state: paused;
+}
+
+@keyframes scroll {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+.pos-wrapper .producto-slider {
+    min-width: 190px;
+    background: #f8fbff;
+    border-radius: 16px;
+    padding: 18px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    flex-shrink: 0;
+}
+
+.pos-wrapper .producto-slider:hover {
+    transform: translateY(-10px) scale(1.06);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+.pos-wrapper .producto-slider img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 2px solid #e0e0e0;
+    margin-bottom: 12px;
+}
+
+/* ==========================================================
+   5. MÉTODOS DE ENTREGA (RETIRO/DELIVERY)
+   ========================================================== */
+.pos-wrapper .metodo-entrega {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.pos-wrapper .toggle-switch {
+    display: inline-flex;
+    background: #e0e0e0;
+    border-radius: 60px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.pos-wrapper .opcion {
+    padding: 16px 40px;
+    cursor: pointer;
+    transition: background-color 0.4s ease, color 0.4s ease; 
+    color: #555;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.pos-wrapper .opcion.activo { background: #43A047; color: white; }
+.pos-wrapper .opcion.activo-delivery { background: #FB8C00 !important; color: white; }
+
+/* ==========================================================
+   6. BUSCADOR Y RESULTADOS
+   ========================================================== */
+.pos-wrapper .search-box {
+    position: relative;
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+    height: fit-content;
+}
+
+.pos-wrapper .input-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.pos-wrapper .search-icon {
+    position: absolute;
+    left: 15px;
+    color: #2998c4;
+    font-size: 18px;
+}
+
+.pos-wrapper input[type="text"] {
+    width: 100%;
+    padding: 15px 15px 15px 45px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    font-size: 16px;
+}
+
+.pos-wrapper .resultados {
+    position: absolute;
+    top: 95px;
+    left: 30px;
+    right: 30px;
+    background: white;
+    border-radius: 0 0 18px 18px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+    max-height: 400px;
+    overflow-y: auto;
+    z-index: 1000;
+    border: 1px solid #ddd;
+}
+
+.pos-wrapper .resultados::-webkit-scrollbar { width: 8px; }
+.pos-wrapper .resultados::-webkit-scrollbar-thumb { background: #2998c4; border-radius: 10px; }
+
+.pos-wrapper .item {
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+    border-bottom: 1px solid #eee;
+    transition: background-color 0.2s ease;
+}
+
+.pos-wrapper .item:hover {
+    background-color: #f0f7ff;
+    border-left: 4px solid #2998c4;
+}
+
+.pos-wrapper .prod-img-search { width: 60px; height: 60px; object-fit: cover; border-radius: 8px; }
+
+/* ==========================================================
+   7. CARRITO DE VENTAS
+   ========================================================== */
+.pos-wrapper .carrito-section {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+
+.pos-wrapper .table-container-pos {
+    max-height: 300px;
+    overflow-y: auto;
+    margin-top: 15px;
+}
+
+.pos-wrapper table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.pos-wrapper th {
+    text-align: left;
+    padding: 10px;
+    border-bottom: 2px solid #eee;
+    color: #1565C0;
+    position: sticky;
+    top: 0;
+    background: white;
+}
+
+.pos-wrapper td { padding: 10px; border-bottom: 1px solid #eee; }
+
+.pos-wrapper .input-cant {
+    width: 50px;
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    text-align: center;
+}
+
+.pos-wrapper .btn-eliminar {
+    background: transparent;
+    color: #E53935;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.pos-wrapper .total {
+    text-align: right;
+    font-size: 28px;
+    font-weight: bold;
+    color: #1565C0;
+    margin: 20px 0;
+}
+
+.pos-wrapper .delivery-label { font-weight: bold; color: #FB8C00; font-size: 18px; }
+
+/* ==========================================================
+   8. SELECTOR DE MÉTODOS DE PAGO (NUEVO)
+   ========================================================== */
+.pos-wrapper .pago-selector-container {
+    margin: 20px 0;
+    padding: 15px;
+    background: #f1f8ff;
+    border-radius: 12px;
+    border: 1px dashed #2998c4;
+}
+
+.pos-wrapper .pago-label {
+    font-weight: 700;
+    color: #1565C0;
+    margin-bottom: 10px;
+    font-size: 15px;
+    text-transform: uppercase;
+    display: block;
+    text-align: left;
+}
+
+.pos-wrapper .pago-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.pos-wrapper .btn-pago-opt {
+    padding: 12px;
+    border: 2px solid #ddd;
+    background: white;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    color: #555;
+}
+
+.pos-wrapper .btn-pago-opt:hover { border-color: #2998c4; background: #f0f7ff; }
+
+/* Colores dinámicos para los métodos de pago cuando están seleccionados */
+
+/* EFECTIVO: Verde éxito */
+.pos-wrapper .btn-pago-opt.activo-Efectivo {
+    background: #43A047;
+    color: white;
+    border-color: #2E7D32;
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(67, 160, 71, 0.4);
+}
+
+/* TARJETA: Azul Visa/Mastercard*/
+.pos-wrapper .btn-pago-opt.activo-Tarjeta {
+    background: #1565C0;
+    color: white;
+    border-color: #0D47A1;
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(21, 101, 192, 0.4);
+}
+
+/* YAPE: Morado */
+.pos-wrapper .btn-pago-opt.activo-Yape {
+    background: #742284;
+    color: white;
+    border-color: #4A0E55;
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(116, 34, 132, 0.4);
+}
+
+/* PLIN: Celeste/Cyan brillante */
+.pos-wrapper .btn-pago-opt.activo-Plin {
+    background: #00B4D8;
+    color: white;
+    border-color: #0077B6;
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0, 180, 216, 0.4);
+}
+
+/* Efecto general para todos cuando están activos */
+.pos-wrapper .btn-pago-opt[class*="activo-"] {
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+/* ==========================================================
+   9. BOTONES DE ACCIÓN (COBRAR/VACIAR)
+   ========================================================== */
+.pos-wrapper .btn-cobrar {
+    width: 100%;
+    padding: 15px;
+    background: #43A047;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.pos-wrapper .btn-vaciar {
+    width: 100%;
+    padding: 10px;
+    background: #ffb300;
+    color: #333;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+/* ==========================================================
+   10. BOLETA MODAL (TICKET TÉRMICO)
+   ========================================================== */
+.pos-wrapper .modal-boleta {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 3000;
+    padding: 20px;
+}
+
+.pos-wrapper .boleta-ticket {
+    background: white;
+    width: 320px;
+    padding: 25px;
+    border-radius: 4px;
+    font-family: 'Courier New', Courier, monospace;
+    color: #000;
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+}
+
+.pos-wrapper .ticket-header { text-align: center; margin-bottom: 15px; }
+.pos-wrapper .ticket-header h3 { margin: 0; font-size: 18px; letter-spacing: 1px; }
+
+.pos-wrapper .ticket-info { font-size: 13px; margin-bottom: 10px; text-align: left; }
+
+.pos-wrapper .ticket-divider { border: none; border-top: 1px dashed #000; margin: 10px 0; }
+
+.pos-wrapper .ticket-table { width: 100%; font-size: 12px; margin: 10px 0; border-collapse: collapse; }
+.pos-wrapper .ticket-table th { border-bottom: 1px solid #000; text-align: left; padding-bottom: 5px; }
+.pos-wrapper .ticket-table td { padding: 5px 0; }
+
+.pos-wrapper .ticket-total-section {
+    text-align: center;
+    margin-top: 15px;
+    padding: 10px;
+    border: 1px solid #000;
+}
+
+.pos-wrapper .total-monto { font-size: 24px; font-weight: bold; margin: 0; }
+
+.pos-wrapper .ticket-actions { display: flex; gap: 10px; margin-top: 20px; }
+
+.pos-wrapper .btn-print-ticket {
+    flex: 2;
+    background: #43A047;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.pos-wrapper .btn-close-ticket {
+    flex: 1;
+    background: #eee;
+    color: #333;
+    border: none;
+    padding: 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* ==========================================================
+    11. CONFIGURACIÓN DE IMPRESIÓN
+   ========================================================== */
+@media print {
+    .no-print, 
+    .pos-wrapper .header, 
+    .pos-wrapper .container,
+    .pos-wrapper .ticket-actions { display: none !important; }
+    
+    body { background: white !important; }
+    
+    .pos-wrapper .modal-boleta {
+        position: absolute;
+        background: white;
+        top: 0; left: 0;
+        padding: 0;
+        display: block;
+    }
+    
+    .pos-wrapper .boleta-ticket {
+        box-shadow: none;
+        width: 100%;
+        margin: 0;
+        border: none;
+    }
+}
